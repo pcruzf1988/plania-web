@@ -172,4 +172,58 @@ assert_present "cómo nos conociste" privacidad.html
 assert_present "selección de participantes de la convocatoria Pro" privacidad.html
 assert_present "31 de marzo de 2027" privacidad.html
 
+# ── Seguridad tanda 2, S7: los legales reflejan el tratamiento real ─────────
+# Cada proveedor que recibe o aloja datos tiene que estar nombrado. Canva y
+# Telegram no figuraban en ningun lado; Railway y Hostinger faltaban en
+# privacidad; Turnstile entra con el captcha de los formularios publicos.
+for s in Canva Telegram Railway Hostinger "Cloudflare Turnstile"; do
+  assert_present "$s" privacidad.html
+done
+
+# Donde viven los tokens de Meta y Canva despues de S1: solo los lee el
+# servidor, el navegador no los recibe y los respaldos no los llevan.
+assert_present "únicamente nuestro servidor" privacidad.html
+assert_present "nunca el token" privacidad.html
+assert_present "tampoco se incluyen en los respaldos" privacidad.html
+assert_present "Tokens de Meta y de Canva" privacidad.html
+# La descripcion vieja decia que el token quedaba al alcance de tu usuario.
+assert_absent "lo restringen a tu usuario"
+
+# La IP se guarda con los pedidos de arrepentimiento y las denuncias de
+# copyright, y se usa para los limites de frecuencia.
+assert_present 'id="ip"' privacidad.html
+assert_present "dirección IP" privacidad.html
+assert_present "huella" privacidad.html
+
+# Convocatoria: las respuestas pasan por Anthropic y el aviso llega por
+# Telegram. La frase vieja negaba cualquier tercero.
+assert_present "No le enviamos tu nombre, tu correo, tu WhatsApp ni tu usuario de Instagram" privacidad.html
+assert_absent "no se comparten con terceros ni se usan para publicidad"
+# El resumen contaba cinco servicios externos; ya no son cinco.
+assert_absent "se comunica PlanIA son cinco"
+
+# Telegram recibe datos completos en dos avisos: tiene que decirlo.
+assert_present "canal interno de avisos" privacidad.html
+assert_present "sin enmascarar" privacidad.html
+
+# terminos.html: Paddle y Canva en la lista de servicios de los que depende.
+assert_present "MercadoPago o a Paddle" terminos.html
+assert_present "API de Canva" terminos.html
+assert_present "Firebase, Canva, MercadoPago o Paddle" terminos.html
+
+# dpa.html: los proveedores nuevos, con su papel explicado.
+for s in Canva Telegram Cloudflare Hostinger; do
+  assert_present "$s" dpa.html
+done
+assert_present "no son subencargados" dpa.html
+
+# cookies.html: lo que agregan Turnstile y la conexion con Canva.
+assert_present "Turnstile" cookies.html
+assert_present "canva_state" cookies.html
+
+# Fecha de la ultima actualizacion de cada pagina tocada.
+for page in privacidad.html terminos.html dpa.html cookies.html; do
+  assert_present "Última actualización: noviembre de 2026" "$page"
+done
+
 exit $fail

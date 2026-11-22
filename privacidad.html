@@ -147,7 +147,7 @@
   <p>Esta Política de Privacidad describe cómo <strong>PlanIA</strong>, desarrollado por <strong>Rutas Digitales</strong>, recopila, usa y protege la información cuando utilizás nuestra aplicación web.</p>
 
   <div class="highlight-box">
-    <p><strong>Resumen para los que no leen las letras chicas:</strong> PlanIA guarda los datos de tus clientes en Firebase (infraestructura de Google), en São Paulo, cifrados y accesibles solo con tu cuenta. No vendemos ni cedemos tus datos. No vemos qué hacés dentro de la aplicación ni el contenido de tu cuenta; lo único que se carga, y solo si lo aceptás, es la medición de visitas y de nuestra propia publicidad: Google Analytics y el píxel de Meta, en el sitio público y en la aplicación. Los servicios externos con los que se comunica PlanIA son cinco: Anthropic (generación con IA), Meta (métricas), Firebase (cuenta y datos), y MercadoPago y Paddle (cobros).</p>
+    <p><strong>Resumen para los que no leen las letras chicas:</strong> PlanIA guarda los datos de tus clientes en Firebase (infraestructura de Google), en São Paulo, cifrados y accesibles solo con tu cuenta. No vendemos ni cedemos tus datos. No vemos qué hacés dentro de la aplicación ni el contenido de tu cuenta; lo único que se carga, y solo si lo aceptás, es la medición de visitas y de nuestra propia publicidad: Google Analytics y el píxel de Meta, en el sitio público y en la aplicación. Los servicios externos que intervienen son: Anthropic (generación con IA), Meta (métricas), Canva (diseños, solo si la conectás), Firebase (cuenta y datos), MercadoPago y Paddle (cobros), Railway y Hostinger (infraestructura), Cloudflare Turnstile (protección de los formularios públicos contra bots) y Telegram (avisos internos a nuestro equipo). El detalle de qué recibe cada uno está en el <a href="#terceros">punto 6</a>.</p>
   </div>
 
   <h2 id="responsable">1. Quiénes somos</h2>
@@ -188,6 +188,13 @@
   </ul>
   <p>Estos datos se importan directamente desde la API de Meta y se guardan en tu cuenta de PlanIA (Firebase). <strong>No se comparten con terceros.</strong></p>
 
+  <p><strong>Datos de tu cuenta de Canva (solo si la conectás):</strong></p>
+  <ul>
+    <li>Tokens de acceso y de renovación que Canva nos entrega cuando autorizás la conexión, los permisos que concediste y la fecha en que la conectaste.</li>
+    <li>El identificador de cada diseño que creás desde PlanIA, guardado junto a la publicación a la que corresponde, para poder volver a abrirlo.</li>
+  </ul>
+  <p>No guardamos el contenido de tus diseños: viven en tu cuenta de Canva. Dónde se guardan los tokens está explicado en el <a href="#almacenamiento">punto 7</a>.</p>
+
   <p><strong>Datos de uso:</strong></p>
   <p><strong>Google Analytics (solo si lo aceptás):</strong> en el <strong>sitio público</strong> (planiat.com) y en la <strong>aplicación</strong> (app.planiat.com) usamos Google Analytics para medir tráfico agregado: cuántas visitas recibe cada página, desde dónde llegan, cuántas personas pasan del sitio a la aplicación, cuántas crean una cuenta y cuántas contratan un plan de pago. Para eso se utilizan las cookies <code>_ga</code> y <code>_ga_&lt;ID&gt;</code>. Google no recibe tu nombre, tu correo, los datos de tus clientes ni el contenido que generás. Si rechazás las cookies, Google Analytics no se carga en ningún lado.</p>
   <p><strong>Píxel de Meta (solo si lo aceptás):</strong> hacemos publicidad en Facebook e Instagram, y necesitamos saber cuáles de esos anuncios terminan en una cuenta creada. Para eso cargamos el píxel de Meta en el sitio público y también dentro de la aplicación, donde le informa tres cosas: que se visitó una página, que se creó una cuenta y que se contrató un plan de pago. <strong>Nada más.</strong> Meta no recibe tu nombre, tu correo, los datos de tus clientes, los planes de contenido ni las métricas que importás. Si rechazás las cookies, el píxel no se carga en ningún lado.</p>
@@ -203,7 +210,23 @@
   </ul>
   <p>Estos datos se almacenan en <strong>Firebase (Google Cloud)</strong> y son necesarios para el funcionamiento del sistema de login y suscripciones. No incluyen ningún dato de tus clientes ni del contenido que generás.</p>
 
-  <p id="convocatoria"><strong>Postulaciones a la convocatoria Pro (solo si completás el formulario):</strong> el formulario de <strong>planiat.com/convocatoria</strong> pide tu nombre y apellido, tu correo electrónico, tu número de WhatsApp, tu usuario de Instagram y las respuestas del formulario sobre cómo trabajás (país, tipo de trabajo, cantidad de clientes, redes que gestionás, herramientas, forma de cobro y qué esperás de PlanIA). La única finalidad es la <strong>selección de participantes de la convocatoria Pro</strong>: evaluar las postulaciones, comunicar el resultado y, si quedás seleccionado, contactarte por el medio que elegiste. No guardamos tu dirección IP ni datos de tu dispositivo. Estas postulaciones se almacenan en <strong>Firebase (Google Cloud)</strong>, las ve únicamente el equipo de PlanIA y no se comparten con terceros ni se usan para publicidad.</p>
+  <p id="convocatoria"><strong>Postulaciones a la convocatoria Pro (solo si completás el formulario):</strong> el formulario de <strong>planiat.com/convocatoria</strong> pide tu nombre y apellido, tu correo electrónico, tu número de WhatsApp, tu usuario de Instagram y las respuestas del formulario sobre cómo trabajás (país, tipo de trabajo, cantidad de clientes, redes que gestionás, herramientas, forma de cobro y qué esperás de PlanIA). La única finalidad es la <strong>selección de participantes de la convocatoria Pro</strong>: evaluar las postulaciones, comunicar el resultado y, si quedás seleccionado, contactarte por el medio que elegiste. No guardamos tu dirección IP ni datos de tu dispositivo junto con la postulación (sobre el uso transitorio de la IP, ver <a href="#ip">más abajo</a>). Estas postulaciones se almacenan en <strong>Firebase (Google Cloud)</strong> y no se usan para publicidad.</p>
+  <p>Para ordenar las postulaciones nos ayudamos con inteligencia artificial: enviamos a <strong>Anthropic</strong> únicamente tus respuestas sobre cómo trabajás, incluido lo que escribas en los campos de texto libre. <strong>No le enviamos tu nombre, tu correo, tu WhatsApp ni tu usuario de Instagram.</strong> La IA devuelve un resumen y una señal orientativa para saber qué postulaciones mirar primero; quién queda seleccionado lo decide una persona de nuestro equipo. Además, cada postulación genera un aviso en nuestro canal interno de Telegram con tu nombre, tu correo enmascarado, tu usuario de Instagram, el puntaje de la postulación o el motivo por el que no cumple los requisitos, y cómo te enteraste de la convocatoria (ver <a href="#terceros">punto 6</a>).</p>
+
+  <p><strong>Formularios públicos de arrepentimiento y de denuncia de copyright (solo si los completás):</strong></p>
+  <ul>
+    <li><strong>Botón de arrepentimiento:</strong> tu nombre, tu correo electrónico y, si los cargás, tu teléfono y el motivo.</li>
+    <li><strong>Denuncia de infracción de derechos de autor:</strong> tu nombre, tu correo electrónico, el titular del derecho, los enlaces a la obra original y al contenido denunciado, la descripción y la declaración de buena fe.</li>
+  </ul>
+  <p>En los dos casos guardamos además la fecha y hora en que recibimos el pedido y la dirección IP desde la que se envió, como constancia del trámite. Se almacenan en <strong>Firebase (Google Cloud)</strong> y generan un aviso en nuestro canal interno de Telegram para que podamos responder dentro del plazo (ver <a href="#terceros">punto 6</a>).</p>
+
+  <p id="ip"><strong>Tu dirección IP:</strong> nuestro servidor la trata en estos casos:</p>
+  <ul>
+    <li><strong>Pedidos de arrepentimiento y denuncias de copyright:</strong> la IP queda guardada junto con el registro del pedido, como se explica arriba.</li>
+    <li><strong>Límites de frecuencia:</strong> para frenar abusos, nuestro servidor cuenta cuántos pedidos llegan desde cada IP a los formularios y páginas públicas. Ese conteo se mantiene de forma transitoria en la memoria del servidor y no se escribe en la base de datos.</li>
+    <li><strong>Chat de ayuda de la pantalla de ingreso:</strong> si lo usás sin haber iniciado sesión, guardamos un contador diario de mensajes asociado a una huella (<em>hash</em>) de tu IP, para aplicar el cupo diario. No guardamos la IP en sí.</li>
+    <li><strong>Verificación contra bots:</strong> los formularios de arrepentimiento, convocatoria y denuncia de copyright usan Cloudflare Turnstile, que recibe tu IP para hacer la verificación (ver <a href="#terceros">punto 6</a>).</li>
+  </ul>
 
   <h2 id="base-legal">4. Base legal de cada tratamiento</h2>
   <p>Todo tratamiento de datos necesita una causa que lo justifique. Estas son las nuestras, en los términos del art. 6 del Reglamento (UE) 2016/679 y de la Ley 25.326 argentina:</p>
@@ -230,11 +253,15 @@
   <p>PlanIA se comunica con los siguientes servicios externos:</p>
 
   <p><strong>Anthropic (Claude AI)</strong><br>
-  Cuando generás un plan de contenido, un perfil estratégico o un informe de métricas, PlanIA envía a la API de Anthropic el perfil y los datos del cliente que sean necesarios para generar el contenido. Esta información se usa únicamente para producir la respuesta de la IA y se rige por la <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">política de privacidad de Anthropic</a>.</p>
+  Cuando generás un plan de contenido, un perfil estratégico o un informe de métricas, PlanIA envía a la API de Anthropic el perfil y los datos del cliente que sean necesarios para generar el contenido. Los tokens de acceso de Meta y de Canva nunca se envían a la IA. Esta información se usa únicamente para producir la respuesta de la IA y se rige por la <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">política de privacidad de Anthropic</a>.</p>
+  <p>Anthropic interviene también en la convocatoria Pro: recibe las respuestas del formulario sobre cómo trabajás, sin tu nombre ni tus datos de contacto, para ayudarnos a ordenar las postulaciones (ver <a href="#convocatoria">punto 3</a>).</p>
 
   <p><strong>Meta (Facebook e Instagram)</strong><br>
   Cuando conectás la cuenta de un cliente y actualizás sus métricas, PlanIA se conecta a la API Graph de Meta para importar los datos de esa cuenta. El acceso se realiza con el token de autorización que el usuario de Meta otorga explícitamente. El uso de datos de Meta se rige por las <a href="https://developers.facebook.com/terms/" target="_blank" rel="noopener">condiciones de la plataforma de Meta para desarrolladores</a> y su <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">política de privacidad</a>.</p>
   <p>Meta interviene además, y por una finalidad distinta, a través de su píxel de medición publicitaria. Eso <strong>solo ocurre si aceptaste las cookies</strong> y no tiene relación con las cuentas de tus clientes: le informa que alguien visitó el sitio, creó una cuenta o contrató un plan, para atribuir ese resultado a uno de nuestros anuncios. En este tratamiento Meta actúa como <strong>corresponsable</strong> junto con PlanIA, según su <a href="https://www.facebook.com/legal/controller_addendum" target="_blank" rel="noopener">anexo de responsables de datos</a>.</p>
+
+  <p><strong>Canva</strong><br>
+  Solo si conectás tu cuenta de Canva. La autorización la das vos en el sitio de Canva, y con ella PlanIA puede leer y escribir el contenido de tus diseños y leer sus datos básicos. La usamos para una sola cosa: crear en tu cuenta de Canva un diseño en blanco con las medidas de la publicación y darte el enlace para editarlo, o volver a abrir uno que ya creaste. A Canva le enviamos las medidas del diseño; <strong>no le enviamos los datos de tus clientes ni el texto de tus planes</strong>. Podés desconectar Canva cuando quieras desde la app, lo que elimina los tokens guardados. El uso de Canva se rige por su <a href="https://www.canva.com/policies/privacy-policy/" target="_blank" rel="noopener">política de privacidad</a>.</p>
 
   <p><strong>Firebase (Google Cloud)</strong><br>
   PlanIA usa Firebase Authentication para gestionar el login de usuarios (con email/contraseña o con Google) y Firebase Firestore para almacenar tanto el estado de tu cuenta y suscripción como los datos de trabajo: perfiles de clientes, planes, publicaciones, métricas importadas y notas. Todo se guarda en la región de São Paulo (southamerica-east1), cifrado en reposo por Google Cloud y accesible únicamente con tu cuenta. El uso de Firebase se rige por la <a href="https://firebase.google.com/terms" target="_blank" rel="noopener">política de Firebase</a> y la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
@@ -244,6 +271,27 @@
 
   <p><strong>Paddle</strong><br>
   En las contrataciones internacionales el cobro se realiza a través de Paddle, que actúa como <strong>Merchant of Record</strong>: es el vendedor legal de la suscripción, emite la factura y liquida los impuestos que correspondan en tu país. PlanIA no almacena ni tiene acceso a los datos de tu tarjeta; recibe de Paddle la confirmación del pago y los datos necesarios para activar y mantener tu plan. El uso de Paddle se rige por sus <a href="https://www.paddle.com/legal/terms" target="_blank" rel="noopener">términos</a> y su <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">política de privacidad</a>.</p>
+
+  <p><strong>Railway</strong><br>
+  Nuestro servidor de aplicación corre en la infraestructura de Railway. Por ahí pasan los pedidos que la aplicación y los formularios del sitio le hacen al servidor: la generación con IA, la importación de métricas, las conexiones con Meta y Canva, los cobros y los formularios públicos. El uso de Railway se rige por su <a href="https://railway.com/legal/privacy" target="_blank" rel="noopener">política de privacidad</a>.</p>
+
+  <p><strong>Hostinger</strong><br>
+  El sitio público (planiat.com) está alojado en Hostinger. Como cualquier proveedor de alojamiento, recibe los datos técnicos de tu visita, entre ellos tu dirección IP. La aplicación y los datos que cargás en ella no se alojan en Hostinger. El uso de Hostinger se rige por su <a href="https://www.hostinger.com/legal/privacy-policy" target="_blank" rel="noopener">política de privacidad</a>.</p>
+
+  <p><strong>Cloudflare Turnstile</strong><br>
+  Los formularios públicos de arrepentimiento, de la convocatoria y de denuncia de copyright usan Cloudflare Turnstile para comprobar que quien los envía es una persona y no un programa automatizado. Para hacerlo, Cloudflare recibe señales técnicas de tu navegador, como tu dirección IP y los datos de tu navegador, y nuestro servidor le consulta si la verificación fue válida antes de procesar el formulario. Cloudflare declara que esas señales se usan para detectar y bloquear bots, no para identificarte ni para publicidad. Turnstile no se usa dentro de la aplicación. Su tratamiento se rige por el <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">anexo de privacidad de Turnstile</a> y la <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidad de Cloudflare</a>.</p>
+
+  <p><strong>Telegram</strong><br>
+  Usamos Telegram como <strong>canal interno de avisos</strong>: nuestro servidor le manda un mensaje a nuestro equipo cuando pasa algo que hay que atender. No lo usamos para escribirte a vos ni para publicidad. Estos son los avisos que llevan datos personales:</p>
+  <ul>
+    <li><strong>Suscripciones y pagos</strong> (altas, bajas, renovaciones, pagos rechazados, devoluciones y contracargos): tu correo enmascarado, el plan, el monto y, en las devoluciones, el número del pago.</li>
+    <li><strong>Pedidos de arrepentimiento:</strong> nombre, correo, teléfono y motivo tal como los cargaste, <strong>sin enmascarar</strong>, porque los necesitamos para responderte dentro del plazo legal.</li>
+    <li><strong>Denuncias de infracción de derechos de autor:</strong> nombre, correo, titular del derecho, enlaces y descripción, también sin enmascarar.</li>
+    <li><strong>Postulaciones a la convocatoria Pro:</strong> nombre, correo enmascarado, usuario de Instagram, puntaje o motivo por el que no cumple los requisitos, y cómo te enteraste.</li>
+    <li><strong>Errores de la aplicación:</strong> el correo de la cuenta en la que ocurrió el error, una parte de su identificador interno, la dirección de la pantalla en la que pasó y el mensaje técnico del error.</li>
+    <li><strong>Conversaciones que el chat de ayuda nos deriva:</strong> tu correo enmascarado y el identificador de tu cuenta si iniciaste sesión, tu plan, el motivo y un resumen de la consulta.</li>
+  </ul>
+  <p>El uso de Telegram se rige por su <a href="https://telegram.org/privacy" target="_blank" rel="noopener">política de privacidad</a>.</p>
 
   <p><strong>PlanIA no vende, cede ni comparte los datos de tus clientes con ningún tercero</strong> fuera de los servicios estrictamente necesarios para el funcionamiento de la aplicación mencionados arriba.</p>
 
@@ -255,7 +303,7 @@
 
   <p><strong>Datos de tu cuenta de usuario</strong> (email, nombre, plan de suscripción, contadores de uso y, si corresponde, de dónde llegaste y cómo nos conociste) se almacenan en Firebase Firestore (Google Cloud), en la región de São Paulo, Brasil (southamerica-east1). Los datos de acceso y del plan son necesarios para que puedas iniciar sesión y para que tu plan funcione correctamente en cualquier dispositivo; el origen solo nos sirve para saber qué canales nos traen usuarios.</p>
 
-  <p><strong>Tokens de acceso de Meta:</strong> cuando conectás una cuenta de Facebook o Instagram, guardamos el token de acceso en Firestore. Para que sepas exactamente con qué cuenta: ese token queda protegido por el <strong>cifrado en reposo de Google Cloud</strong> y por reglas de acceso de Firestore que lo restringen a tu usuario. No aplicamos una capa adicional de cifrado propio sobre el token. Los permisos que solicitamos a Meta son <strong>únicamente de lectura</strong> —listar páginas, leer interacciones y métricas—: PlanIA no puede publicar, borrar ni responder en tus cuentas. Podés desconectar una cuenta en cualquier momento desde la app, lo que elimina el token almacenado.</p>
+  <p><strong>Tokens de acceso de Meta y de Canva:</strong> cuando conectás una cuenta de Facebook o Instagram, o tu cuenta de Canva, guardamos el token de acceso en Firestore, en un espacio reservado al servidor de PlanIA: lo lee y lo escribe <strong>únicamente nuestro servidor</strong>. Las reglas de acceso de Firestore impiden que lo lea la aplicación que corre en tu navegador, y también cualquier otro usuario. Tu navegador solo recibe el estado de la conexión —si está conectada y con qué página o cuenta—, nunca el token. Los tokens tampoco se incluyen en los respaldos que exportás. Para que sepas exactamente con qué contás: ese token queda protegido por el <strong>cifrado en reposo de Google Cloud</strong>; no aplicamos una capa adicional de cifrado propio sobre el token. Los permisos que solicitamos a Meta son <strong>únicamente de lectura</strong> —listar páginas, leer interacciones y métricas—: PlanIA no puede publicar, borrar ni responder en tus cuentas. Los que solicitamos a Canva están detallados en el <a href="#terceros">punto 6</a>. Podés desconectar cualquiera de estas cuentas en cualquier momento desde la app, lo que elimina el token almacenado.</p>
 
   <h2 id="transferencias">8. Transferencias internacionales</h2>
   <p>Parte del tratamiento ocurre fuera de tu país:</p>
@@ -265,14 +313,15 @@
     <li><strong>Estados Unidos y Reino Unido:</strong> Paddle, para las contrataciones internacionales.</li>
   </ul>
   <p>Estas transferencias se amparan en las <strong>Cláusulas Contractuales Tipo</strong> aprobadas por la Comisión Europea que estos proveedores incorporan en sus contratos, y en las disposiciones equivalentes de la normativa argentina sobre transferencia internacional de datos. Podés pedirnos información sobre las garantías aplicables escribiéndonos.</p>
+  <p>Los demás proveedores del <a href="#terceros">punto 6</a> —Railway, Canva, Cloudflare, Telegram y Hostinger— también pueden tratar datos fuera de tu país. Las condiciones de cada uno están en sus políticas, enlazadas en ese punto.</p>
 
   <h2 id="conservacion">9. Cuánto tiempo conservamos los datos</h2>
   <ul>
     <li><strong>Datos de cuenta</strong> (email, nombre, plan, contadores y origen del registro): mientras la cuenta esté activa y hasta <strong>12 meses</strong> después de la baja.</li>
     <li><strong>Datos de trabajo</strong> (perfiles, planes, publicaciones, métricas, notas): mientras la cuenta esté activa. Si pedís la baja, se eliminan dentro de los <strong>30 días</strong>.</li>
-    <li><strong>Tokens de Meta:</strong> hasta que desconectás la cuenta, momento en el que se eliminan.</li>
+    <li><strong>Tokens de Meta y de Canva:</strong> hasta que desconectás la cuenta, momento en el que se eliminan.</li>
     <li><strong>Registros de facturación:</strong> por el plazo que exige la normativa fiscal aplicable.</li>
-    <li><strong>Denuncias de infracción de derechos de autor:</strong> 5 años, como constancia del procedimiento seguido.</li>
+    <li><strong>Denuncias de infracción de derechos de autor:</strong> 5 años, como constancia del procedimiento seguido. La dirección IP desde la que se envió la denuncia forma parte de ese registro.</li>
     <li><strong>Postulaciones a la convocatoria Pro:</strong> las postulaciones no seleccionadas se eliminan a más tardar el <strong>31 de marzo de 2027</strong>. Las de las personas seleccionadas se conservan mientras dure su participación en el programa.</li>
   </ul>
   <p>Para pedir la eliminación de tu cuenta y tus datos, escribinos a <a href="mailto:info@planiat.com">info@planiat.com</a>. Antes de borrar te damos oportunidad de exportar todo.</p>
@@ -310,7 +359,7 @@
   <h2 id="cookies">13. Cookies</h2>
   <p>PlanIA usa tres tipos de cookies:</p>
   <ul>
-    <li><strong>Técnicas esenciales:</strong> las de Firebase Authentication, necesarias para mantener tu sesión iniciada. Sin ellas la aplicación no funciona, y por eso no requieren consentimiento.</li>
+    <li><strong>Técnicas esenciales:</strong> las de Firebase Authentication, necesarias para mantener tu sesión iniciada; la que protege la conexión con Canva mientras la autorizás; y las que pueda usar Cloudflare Turnstile para verificar los formularios públicos. Sin ellas la aplicación o esos formularios no funcionan, y por eso no requieren consentimiento.</li>
     <li><strong>Analíticas:</strong> las de Google Analytics (<code>_ga</code> y <code>_ga_&lt;ID&gt;</code>), en el sitio público y en la aplicación, para medir tráfico agregado. <strong>Estas solo se activan si las aceptás</strong>, y podés cambiar de opinión cuando quieras.</li>
     <li><strong>De marketing:</strong> las del píxel de Meta (<code>_fbp</code> y <code>_fbc</code>), en el sitio público y en la aplicación, para medir qué anuncios nuestros terminan en un registro. <strong>Estas también dependen de que las aceptes</strong>, y rechazarlas no limita ninguna función.</li>
   </ul>
