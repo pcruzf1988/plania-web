@@ -221,9 +221,40 @@ assert_present "no son subencargados" dpa.html
 assert_present "Turnstile" cookies.html
 assert_present "canva_state" cookies.html
 
+# Frases viejas que el codigo desmiente: los datos van a Anthropic y los
+# errores llegan a nuestro equipo.
+assert_absent "No vemos qué hacés dentro de la aplicación"
+assert_absent "únicamente con tu cuenta. No se comparten con terceros"
+assert_absent "<strong>No se comparten con terceros"
+
+# Registros de errores: se guardan con correo, pantalla y navegador.
+assert_present "Registros de errores" privacidad.html
+assert_present "user agent" privacidad.html
+
+# El chat de ayuda manda los mensajes a Anthropic.
+assert_present "mensajes que escribís en el chat de ayuda" privacidad.html
+
+# Base legal de los formularios publicos, la IP y los avisos internos.
+assert_present "art. 34 de la Ley 24.240" privacidad.html
+assert_present "verificación contra bots" privacidad.html
+assert_present "avisos internos a nuestro equipo por Telegram" privacidad.html
+
+# Ninguna decision solo automatizada en la convocatoria (art. 22 RGPD).
+assert_present "art. 22 del Reglamento" privacidad.html
+assert_present "basada únicamente en un tratamiento automatizado" privacidad.html
+
+# Transferencias: pais de cada proveedor nuevo.
+assert_present "Australia" privacidad.html
+assert_present "Emiratos Árabes Unidos" privacidad.html
+assert_present "Lituania" privacidad.html
+
+# Conservacion de los pedidos de arrepentimiento y de los registros de error.
+assert_present "Pedidos de arrepentimiento:</strong> 5 años" privacidad.html
+assert_present "Registros de errores:</strong> mientras" privacidad.html
+
 # Fecha de la ultima actualizacion de cada pagina tocada.
 for page in privacidad.html terminos.html dpa.html cookies.html; do
-  assert_present "Última actualización: noviembre de 2026" "$page"
+  assert_present "Última actualización: diciembre de 2026" "$page"
 done
 
 exit $fail
