@@ -172,4 +172,95 @@ assert_present "cómo nos conociste" privacidad.html
 assert_present "selección de participantes de la convocatoria Pro" privacidad.html
 assert_present "31 de marzo de 2027" privacidad.html
 
+# ── Seguridad tanda 2, S7: los legales reflejan el tratamiento real ─────────
+# Cada proveedor que recibe o aloja datos tiene que estar nombrado. Canva y
+# Telegram no figuraban en ningun lado; Railway y Hostinger faltaban en
+# privacidad; Turnstile entra con el captcha de los formularios publicos.
+for s in Canva Telegram Railway Hostinger "Cloudflare Turnstile"; do
+  assert_present "$s" privacidad.html
+done
+
+# Donde viven los tokens de Meta y Canva despues de S1: solo los lee el
+# servidor, el navegador no los recibe y los respaldos no los llevan.
+assert_present "únicamente nuestro servidor" privacidad.html
+assert_present "nunca el token" privacidad.html
+assert_present "tampoco se incluyen en los respaldos" privacidad.html
+assert_present "Tokens de Meta y de Canva" privacidad.html
+# La descripcion vieja decia que el token quedaba al alcance de tu usuario.
+assert_absent "lo restringen a tu usuario"
+
+# La IP se guarda con los pedidos de arrepentimiento y las denuncias de
+# copyright, y se usa para los limites de frecuencia.
+assert_present 'id="ip"' privacidad.html
+assert_present "dirección IP" privacidad.html
+assert_present "huella" privacidad.html
+
+# Convocatoria: las respuestas pasan por Anthropic y el aviso llega por
+# Telegram. La frase vieja negaba cualquier tercero.
+assert_present "No le enviamos tu nombre, tu correo, tu WhatsApp ni tu usuario de Instagram" privacidad.html
+assert_absent "no se comparten con terceros ni se usan para publicidad"
+# El resumen contaba cinco servicios externos; ya no son cinco.
+assert_absent "se comunica PlanIA son cinco"
+
+# Telegram recibe datos completos en dos avisos: tiene que decirlo.
+assert_present "canal interno de avisos" privacidad.html
+assert_present "sin enmascarar" privacidad.html
+
+# terminos.html: Paddle y Canva en la lista de servicios de los que depende.
+assert_present "MercadoPago o a Paddle" terminos.html
+assert_present "API de Canva" terminos.html
+assert_present "Firebase, Canva, MercadoPago o Paddle" terminos.html
+
+# dpa.html: los proveedores nuevos, con su papel explicado.
+for s in Canva Telegram Cloudflare Hostinger; do
+  assert_present "$s" dpa.html
+done
+assert_present "no son subencargados" dpa.html
+
+# cookies.html: lo que agregan Turnstile y la conexion con Canva.
+assert_present "Turnstile" cookies.html
+assert_present "canva_state" cookies.html
+
+# Frases viejas que el codigo desmiente: los datos van a Anthropic y los
+# errores llegan a nuestro equipo.
+assert_absent "No vemos qué hacés dentro de la aplicación"
+assert_absent "únicamente con tu cuenta. No se comparten con terceros"
+assert_absent "<strong>No se comparten con terceros"
+
+# Registros de errores: se guardan con correo, pantalla y navegador.
+assert_present "Registros de errores" privacidad.html
+assert_present "user agent" privacidad.html
+
+# El chat de ayuda manda los mensajes a Anthropic.
+assert_present "mensajes que escribís en el chat de ayuda" privacidad.html
+
+# Base legal de los formularios publicos, la IP y los avisos internos.
+assert_present "art. 34 de la Ley 24.240" privacidad.html
+assert_present "verificación contra bots" privacidad.html
+assert_present "avisos internos a nuestro equipo por Telegram" privacidad.html
+
+# Ninguna decision solo automatizada en la convocatoria (art. 22 RGPD).
+assert_present "art. 22 del Reglamento" privacidad.html
+assert_present "basada únicamente en un tratamiento automatizado" privacidad.html
+
+# Transferencias: pais de cada proveedor nuevo.
+assert_present "Australia" privacidad.html
+assert_present "Emiratos Árabes Unidos" privacidad.html
+assert_present "Lituania" privacidad.html
+
+# Conservacion de los pedidos de arrepentimiento y de los registros de error.
+assert_present "Pedidos de arrepentimiento:</strong> 5 años" privacidad.html
+assert_present "Registros de errores:</strong> mientras" privacidad.html
+
+# Rutas Digitales es un nombre de fantasia: el responsable es su titular.
+assert_absent "propiedad de Rutas Digitales y"
+assert_present "Responsable del tratamiento:</strong> Pedro Cruz" privacidad.html
+assert_present "Proveedor y titular:</strong> Pedro Cruz" terminos.html
+assert_present "nombre de fantasía" terminos.html
+
+# Fecha de la ultima actualizacion de cada pagina tocada.
+for page in privacidad.html terminos.html dpa.html cookies.html; do
+  assert_present "Última actualización: diciembre de 2026" "$page"
+done
+
 exit $fail
