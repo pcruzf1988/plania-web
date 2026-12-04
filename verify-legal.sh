@@ -252,6 +252,12 @@ assert_present "Lituania" privacidad.html
 assert_present "Pedidos de arrepentimiento:</strong> 5 años" privacidad.html
 assert_present "Registros de errores:</strong> mientras" privacidad.html
 
+# Rutas Digitales es un nombre de fantasia: el responsable es su titular.
+assert_absent "propiedad de Rutas Digitales y"
+assert_present "Responsable del tratamiento:</strong> Pedro Cruz" privacidad.html
+assert_present "Proveedor y titular:</strong> Pedro Cruz" terminos.html
+assert_present "nombre de fantasía" terminos.html
+
 # Fecha de la ultima actualizacion de cada pagina tocada.
 for page in privacidad.html terminos.html dpa.html cookies.html; do
   assert_present "Última actualización: diciembre de 2026" "$page"
