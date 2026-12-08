@@ -166,8 +166,11 @@ const ASSETS = [
   'assets/brand/plania-principal.svg',
   'assets/brand/plania-blanco.svg',
   'assets/brand/favicon.svg',
+  'assets/brand/favicon-16.png',
   'assets/brand/favicon-32.png',
   'assets/brand/apple-touch-icon-180.png',
+  'assets/brand/plania-isotipo.svg',
+  'assets/brand/plania-isotipo-placa.svg',
   'assets/images/og-image.png',
 ];
 for (const a of ASSETS) check(`existe ${a}`, fs.existsSync(a) && fs.statSync(a).size > 0);
@@ -193,9 +196,9 @@ for (const p of PAGINAS) {
   check(`${p}: no referencia logo-plania.png`, !html[p].includes('logo-plania.png'));
   check(`${p}: no referencia favicon.png`, !html[p].includes('favicon.png'));
   check(`${p}: no referencia og-image.jpg`, !html[p].includes('og-image.jpg'));
-  check(`${p}: favicon SVG`, html[p].includes(`<link rel="icon" type="image/svg+xml" href="${r}assets/brand/favicon.svg`));
-  check(`${p}: favicon PNG 32x32`, html[p].includes(`<link rel="icon" type="image/png" sizes="32x32" href="${r}assets/brand/favicon-32.png`));
-  check(`${p}: apple-touch-icon`, html[p].includes(`<link rel="apple-touch-icon" href="${r}assets/brand/apple-touch-icon-180.png`));
+  check(`${p}: favicon SVG`, html[p].includes(`<link rel="icon" type="image/svg+xml" href="${r}assets/brand/favicon.svg?v=3`));
+  check(`${p}: favicon PNG 32x32`, html[p].includes(`<link rel="icon" type="image/png" sizes="32x32" href="${r}assets/brand/favicon-32.png?v=3`));
+  check(`${p}: apple-touch-icon`, html[p].includes(`<link rel="apple-touch-icon" href="${r}assets/brand/apple-touch-icon-180.png?v=3`));
 }
 
 // ── Banda final (19/11/2026, opción 1 elegida por Pedro) ──────────────────
